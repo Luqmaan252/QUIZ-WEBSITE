@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aqoon Maal - Test Your Skills</title>
+    <!-- Roboto Font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    
+</head>
+<body>
+    <!-- HEADER WITH NEW LOGO -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo" onclick="goHome()">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text">
+                        <div class="main">Aqoon Maal</div>
+                        
+                    </div>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="#home" onclick="showHome()">Home</a>
+                    <a href="#subjects" onclick="showSubjects()">Subjects</a>
+                    <a href="#testimonials" onclick="showTestimonials()">Testimonials</a>
+                    <a href="#contact" onclick="showContact()">Contact</a>
+                    <div class="auth-buttons" id="authButtons">
+                        <button class="btn btn-outline" onclick="showSignIn()">Sign In</button>
+                        <button class="btn" onclick="showSignUp()">Sign Up</button>
+                    </div>
+                    <div class="user-info" id="userInfo" style="display:none;">
+                        <span id="userName"></span>
+                        <button class="btn btn-danger" onclick="logout()" style="padding: 5px 15px;">Logout</button>
+                    </div>
+                </div>
+                <button class="btn" style="display:none" id="mobileMenu">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="container" style="display:flex; align-items:center;">
+            <div class="hero-content">
+                <h1>Test Your Skills Through Quizzes</h1>
+                <p>You're gonna be great with this website. It makes it easy to develop your skills with interactive quizzes.</p>
+                <button class="btn" onclick="scrollToSubjects()">Start Learning</button>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Learning illustration">
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ RESTRICTION MESSAGE -->
+    <div class="container">
+        <div class="quiz-restriction" id="quizRestriction">
+            ⚠️ Please Sign In to take quizzes. <button class="btn" onclick="showSignIn()" style="margin-left:10px; padding:5px 15px;">Sign In</button>
+        </div>
+    </div>
+
+    <!-- SUBJECTS SECTION -->
+    <section class="subjects page-section" id="subjects">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Subjects</h2>
+                <p>Choose from 9 subjects to test and improve your knowledge</p>
+            </div>
+            <div class="subjects-grid" id="subjectsGrid">
+                <!-- Subjects loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section class="quiz-section" id="quizSection">
+        <div class="container">
+            <div class="quiz-box">
+                <div class="quiz-timer" id="quizTimer">
+                    ⏰ Time Remaining: <span id="timerDisplay">02:00</span>
+                </div>
+                <div class="quiz-header">
+                    <h2 class="quiz-title" id="quizTitle">Quiz</h2>
+                    <div class="progress">
+                        <span id="currentQ">1</span>/<span id="totalQ">10</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-box">
+                    <div class="question-number">Question <span id="qNumber">1</span></div>
+                    <div class="question-text" id="questionText">Loading question...</div>
+                    <div class="options" id="optionsContainer">
+                        <!-- Options loaded by JavaScript -->
+                    </div>
+                </div>
+                <div class="quiz-buttons">
+                    <button class="btn btn-danger" id="cancelBtn">Cancel Quiz</button>
+                    <button class="btn btn-outline" id="prevBtn">Previous</button>
+                    <button class="btn" id="nextBtn">Next Question</button>
+                    <button class="btn" id="submitBtn" style="display:none">Submit Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESULTS SECTION -->
+    <section class="results-section" id="resultsSection">
+        <div class="container">
+            <div class="results-box">
+                <h2 style="color:var(--teal-dark); margin-bottom:30px;">Quiz Results</h2>
+                <div class="score-circle" id="scoreCircle">
+                    <div class="score-inner" id="scoreInner">0%</div>
+                </div>
+                <h3 id="scoreText" style="font-size:2rem; color:var(--teal-dark); margin:20px 0;">0/10</h3>
+                <p id="resultMessage" style="font-size:1.2rem; color:var(--text-gray); margin-bottom:30px;">
+                    Your result message will appear here
+                </p>
+                <div class="results-buttons">
+                    <button class="btn btn-outline" onclick="reviewAnswers()">Review Answers</button>
+                    <button class="btn" onclick="goToSubjects()">Back to Subjects</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEW SECTION -->
+    <section class="review-section" id="reviewSection">
+        <div class="container">
+            <div class="review-box">
+                <h2 style="color:var(--teal-dark); margin-bottom:30px; text-align:center;">Quiz Review</h2>
+                <p style="text-align:center; margin-bottom:30px; color:var(--text-gray);">
+                    Review your answers and see what you got right and wrong
+                </p>
+                <div id="reviewContainer">
+                    <!-- Review questions loaded by JavaScript -->
+                </div>
+                <div style="text-align:center; margin-top:40px;">
+                    <button class="btn" onclick="goToSubjects()">Back to Subjects</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials page-section" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color:var(--teal-dark);">What Our Students Say</h2>
+                <p>Real stories from our successful learners</p>
+            </div>
+            <div class="testimonials-grid" id="testimonialsGrid">
+                <!-- Testimonials loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section class="contact page-section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color:var(--teal-dark);">Contact Us</h2>
+                <p>Ready to challenge yourself? Get in touch with us</p>
+            </div>
+            <div class="contact-form">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="contactName" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Your Email</label>
+                    <input type="email" id="contactEmail" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Your Message</label>
+                    <textarea id="contactMessage" placeholder="Tell us what you need"></textarea>
+                </div>
+                <button class="btn" onclick="submitContact()" style="width:100%;">Send Message</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="page-section">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon"></div>
+                        <div class="footer-logo-text">
+                            <div class="main">Aqoon Maal</div>
+                            <div class="sub">Learn & Grow</div>
+                        </div>
+                    </div>
+                    <p style="margin-bottom:20px; opacity:0.8;">Ready to challenge yourself? Contact us for support.</p>
+                    <p style="opacity:0.8;">📧 Email: support@aqoommaal.com</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home" onclick="showHome()">Home</a></li>
+                        <li><a href="#subjects" onclick="showSubjects()">Subjects</a></li>
+                        <li><a href="#testimonials" onclick="showTestimonials()">Testimonials</a></li>
+                        <li><a href="#contact" onclick="showContact()">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Help Center</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 Aqoon Maal Quizlet Platform. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- AUTH MODAL -->
+    <div id="authModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; align-items:center; justify-content:center;">
+        <div style="background:white; padding:40px; border-radius:10px; max-width:400px; width:90%;">
+            <h2 style="color:var(--teal-dark); margin-bottom:20px;" id="modalTitle">Sign In</h2>
+            <div id="alertMessage" class="alert" style="display:none;"></div>
+            <div style="margin-bottom:20px;" id="authForm">
+                <!-- Sign In/Up form will be loaded here -->
+            </div>
+            <div style="display:flex; gap:10px;">
+                <button class="btn" onclick="handleAuth()" style="flex:1;" id="authSubmitBtn">Submit</button>
+                <button class="btn btn-outline" onclick="closeModal()" style="flex:1;">Cancel</button>
+            </div>
+        </div>
+    </div>
+      <script src="script.js"></script>
+</body>
+</html>
